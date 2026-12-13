@@ -207,7 +207,7 @@ export const siteConfig: SiteConfig = {
     'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
   url: 'https://exceptionalridersprogram.org',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'exceptionalridersprogram@gmail.com',
   keywords: ['Exceptional Horseback Riders'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
@@ -226,7 +226,6 @@ export const siteConfig: SiteConfig = {
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
   pending: [
-    'email',
     'phone',
     'address',
     'ein',
