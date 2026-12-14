@@ -194,28 +194,38 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Exceptional Horseback Riders',
+  // Legal name (IRS, EIN 38-2963630) and the name in the logo and page text.
+  name: 'Exceptional Riders Program',
   tagline: 'Exceptional Horseback Riders',
   mission:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  donationUrl: '',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
+  // The live site's Donate Now buttons go to this Network for Good page (ORGID = the EIN).
+  donationUrl: 'https://www.networkforgood.org/donation/ExpressDonation.aspx?ORGID2=382963630',
   volunteerUrl: '',
   description:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
   shortDescription:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
   url: 'https://exceptionalridersprogram.org',
   twitterHandle: '',
   contactEmail: 'exceptionalridersprogram@gmail.com',
   keywords: ['Exceptional Horseback Riders'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
-  ein: '',
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/ExceptionalRidersProgram/' }],
+  // IRS: Exceptional Riders Program Inc, Petoskey MI, 501(c)(3) (ProPublica/IRS BMF,
+  // checked 2026-12-14); also the ORGID on the site's Network for Good donate link.
+  ein: '38-2963630',
   phone: { display: '', tel: '' },
-  addresses: [],
-  taxStatusLabel: '',
+  // As published in the live site's footer.
+  addresses: [
+    {
+      label: 'Mailing Address',
+      lines: ['Exceptional Riders Program', 'PO Box 292', 'Petoskey, MI 49770'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Petoskey%2C+MI+49770',
+    },
+  ],
+  taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
@@ -225,16 +235,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['phone', 'guidestar', 'team', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {

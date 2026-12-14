@@ -139,6 +139,8 @@ function lift(url, up) {
 export function liftRelativeUrls(html, depth) {
   const up = '../'.repeat(depth);
   if (!up) return html;
+  // The same climb, JSON-escaped (`..\/`), for paths inside inline scripts.
+  const jsonUp = '..\\/'.repeat(depth);
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
     .replace(
@@ -157,8 +159,8 @@ export function liftRelativeUrls(html, depth) {
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
     )
     // Divi's inline JSON carries document-relative paths as ".\/wp-content\/...".
-    .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, js, z) =>
-      a + js.replace(/"\.\\\/(?=wp-(?:content|includes)\\\/)/g, `"${up.replace(/\//g, '\\/')}`) + z,
+    .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\b[^>]*>)/gi, (m, a, js, z) =>
+      a + js.replace(/"\.\\\/(?=wp-(?:content|includes)\\\/)/g, `"${jsonUp}`) + z,
     );
 }
 
@@ -200,6 +202,25 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     liftRelativeUrls(shell.slice(region[1]), depth);
   const title = titleOf(policyHtml);
   if (title) out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title>${title}</title>`);
+  // The shell is the home page: its menu marks Home as the current page and its
+  // body says "home". Neither is true for a policy or 404 page.
+  out = out.replace(/(<(?:li|a)\b[^>]*\bclass=["'])([^"']*)(["'])/gi, (m, a, cls, z) =>
+    a +
+    cls
+      .split(/\s+/)
+      .filter((c) => !/^current(?:[-_]menu[-_](?:item|ancestor|parent)|_page_(?:item|parent|ancestor))$/.test(c))
+      .join(' ') +
+    z,
+  );
+  out = out.replace(/(<body\b[^>]*\bclass=["'])([^"']*)(["'])/i, (m, a, cls, z) =>
+    a +
+    cls
+      .split(/\s+/)
+      .filter((c) => c !== 'home' && c !== 'front-page')
+      .join(' ') +
+    z,
+  );
+  out = out.replace(/\saria-current=["']page["']/gi, '');
   // The shell is the home page: its canonical and description describe `/`.
   out = out.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
   out = out.replace(/<meta\b[^>]*name=["']description["'][^>]*>/gi, '');
@@ -249,6 +270,28 @@ export function wrapPolicyPages(outDir) {
       writeFileSync(p, wrapped);
       if (!done.includes(route)) done.push(route);
     }
+  }
+  // The template's 404 page has the FFC look and "Awaiting information"
+  // placeholders. Give it the site's own design too. Pages serves 404.html at
+  // any depth, so the shell's relative URLs resolve from a <base> on the site root.
+  const base = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`;
+  // Next also exports its internal /_not-found/ route as a page; it is reachable
+  // by URL and would show the FFC template (with a second cookie banner).
+  for (const p of [
+    join(outDir, '404.html'),
+    join(outDir, '404', 'index.html'),
+    join(outDir, '_not-found', 'index.html'),
+  ]) {
+    if (!existsSync(p)) continue;
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
+    const wrapped = wrapPolicyPage(shell, page, null, 0);
+    if (!wrapped) continue;
+    writeFileSync(
+      p,
+      wrapped.replace(/<head(\s[^>]*)?>/i, (m) => `${m}<base href="${base}">`),
+    );
+    if (!done.includes('404')) done.push('404');
   }
   return done;
 }
