@@ -23,8 +23,8 @@
  *
  *   node scripts/ffc-wrap-policy-pages.mjs [outDir]       (default: out)
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const POLICY_ROUTES = [
@@ -235,10 +235,29 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (route) {
     out = out.replace(
       /<\/title>/i,
-      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
+      () =>
+        `</title><link rel="canonical" href="${siteRoot()}${route}${depthOverride === 0 ? '' : '/'}">`,
     );
   }
   return out;
+}
+
+/**
+ * Absolute site root for canonical links: siteConfig.url plus the Pages base
+ * path, ending in "/". Falls back to "/" (root-relative) if the config can't be read.
+ */
+function siteRoot() {
+  try {
+    const cfg = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'site.config.ts'),
+      'utf8',
+    );
+    const m = cfg.match(/^\s*url:\s*'(https?:\/\/[^']+)'/m);
+    if (!m) return '/';
+    return `${m[1].replace(/\/+$/, '')}${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`;
+  } catch {
+    return '/';
+  }
 }
 
 /** A page Next.js rendered (it loads /_next/ chunks), not a cloned WordPress page. */
@@ -292,6 +311,14 @@ export function wrapPolicyPages(outDir) {
       wrapped.replace(/<head(\s[^>]*)?>/i, (m) => `${m}<base href="${base}">`),
     );
     if (!done.includes('404')) done.push('404');
+  }
+  // Pages serves 404/index.html and _not-found/index.html as 200 pages, which
+  // search engines index as soft 404s. 404.html (served with status 404 for
+  // any missing URL) is the only not-found page the site needs.
+  for (const dir of ['404', '_not-found']) {
+    if (existsSync(join(outDir, '404.html')) && existsSync(join(outDir, dir))) {
+      rmSync(join(outDir, dir), { recursive: true, force: true });
+    }
   }
   return done;
 }
