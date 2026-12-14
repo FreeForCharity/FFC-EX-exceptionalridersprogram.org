@@ -173,11 +173,13 @@ export default function CookiePolicy() {
             </p>
           </div>
 
-          {/* Zeffy */}
+          {/* Network for Good */}
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Zeffy Donation Platform</h4>
+            <h4 className="font-semibold mb-2 text-[#333]">Network for Good (Bonterra)</h4>
             <p className="text-sm mb-2 text-[#666]">
-              Zero-fee donation processing platform embedded on our website to accept donations.
+              Our Donate buttons link to a donation page hosted by Network for Good. Nothing from
+              Network for Good loads on this website; any cookies it uses are set on its own site
+              after you follow the link.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -190,9 +192,9 @@ export default function CookiePolicy() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">Zeffy</td>
+                    <td className="py-2 pr-4 font-mono text-[#666]">Network for Good</td>
                     <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
-                    <td className="py-2 text-[#666]">Embedded on donation section</td>
+                    <td className="py-2 text-[#666]">Only when you follow a Donate link</td>
                   </tr>
                 </tbody>
               </table>
@@ -200,12 +202,12 @@ export default function CookiePolicy() {
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
-                href="https://www.zeffy.com/privacy"
+                href="https://www.bonterratech.com/legal/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://www.zeffy.com/privacy
+                https://www.bonterratech.com/legal/privacy-policy
               </a>
             </p>
           </div>
