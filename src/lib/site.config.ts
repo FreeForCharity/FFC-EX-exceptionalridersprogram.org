@@ -194,62 +194,40 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Free For Charity',
-  tagline: 'Reduce Costs, Increase Impact',
+  name: 'Exceptional Horseback Riders',
+  tagline: 'Exceptional Horseback Riders',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues—putting more resources back into their missions.',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
   shortDescription:
-    'Connecting students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
-  url: 'https://ffcworkingsite1.org',
-  twitterHandle: '@freeforcharity',
-  contactEmail: 'clarkemoyer@freeforcharity.org',
-  keywords: [
-    'nonprofit',
-    'charity',
-    'volunteer',
-    'donate',
-    'free hosting',
-    'domains',
-    'Microsoft 365',
-  ],
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
+  // GitHub Pages preview origin until cutover (no public/CNAME yet); the
+  // cutover sets this back to https://exceptionalridersprogram.org with the CNAME.
+  url: 'https://freeforcharity.github.io',
+  twitterHandle: '',
+  contactEmail: 'exceptionalridersprogram@gmail.com',
+  keywords: ['Exceptional Horseback Riders'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    // Repo name uses underscores — the hyphenated variant 404s.
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template' },
-  ],
-  ein: '46-2471893',
-  phone: { display: '(520) 222-8104', tel: '5202228104' },
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/ExceptionalRidersProgram/' }],
+  // IRS: Exceptional Riders Program Inc, Petoskey MI, 501(c)(3) (ProPublica/IRS BMF,
+  // checked 2026-12-14); also the ORGID on the site's Network for Good donate link.
+  ein: '38-2963630',
+  phone: { display: '', tel: '' },
+  // As published in the live site's footer.
   addresses: [
     {
-      label: 'Main Address',
-      lines: ['4030 Wake Forrest Road', 'Suite 349 Raleigh North', 'Carolina 27609'],
-      mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609',
-    },
-    {
-      label: 'PA Office Address',
-      lines: ['301 Science Park Road Suite', '119 State College PA 16803'],
-      mapUrl:
-        'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
+      label: 'Mailing Address',
+      lines: ['Exceptional Riders Program', 'PO Box 292', 'Petoskey, MI 49770'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Petoskey%2C+MI+49770',
     },
   ],
   taxStatusLabel: 'a US 501c3 Non Profit',
-  guidestar: {
-    sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg',
-    profileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity-46-2471893/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed',
-    directProfileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed&isActive=true',
-  },
+  guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
     url: 'https://freeforcharity.org',
@@ -258,6 +236,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
+  pending: ['phone', 'guidestar', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
