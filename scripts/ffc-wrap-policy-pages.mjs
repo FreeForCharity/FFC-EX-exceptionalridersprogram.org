@@ -155,6 +155,10 @@ export function liftRelativeUrls(html, depth) {
     )
     .replace(/(\sstyle=)(?:"([^"]*)"|'([^']*)')/gi, (m, a, dq, sq) =>
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
+    )
+    // Divi's inline JSON carries document-relative paths as ".\/wp-content\/...".
+    .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, js, z) =>
+      a + js.replace(/"\.\\\/(?=wp-(?:content|includes)\\\/)/g, `"${up.replace(/\//g, '\\/')}`) + z,
     );
 }
 
