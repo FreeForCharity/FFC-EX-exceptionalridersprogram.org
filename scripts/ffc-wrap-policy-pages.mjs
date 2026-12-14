@@ -139,6 +139,8 @@ function lift(url, up) {
 export function liftRelativeUrls(html, depth) {
   const up = '../'.repeat(depth);
   if (!up) return html;
+  // The same climb, JSON-escaped (`..\/`), for paths inside inline scripts.
+  const jsonUp = '..\\/'.repeat(depth);
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
     .replace(
@@ -157,8 +159,8 @@ export function liftRelativeUrls(html, depth) {
       dq !== undefined ? `${a}"${liftCssUrls(dq, up)}"` : `${a}'${liftCssUrls(sq, up)}'`,
     )
     // Divi's inline JSON carries document-relative paths as ".\/wp-content\/...".
-    .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, js, z) =>
-      a + js.replace(/"\.\\\/(?=wp-(?:content|includes)\\\/)/g, `"${up.replace(/\//g, '\\/')}`) + z,
+    .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\b[^>]*>)/gi, (m, a, js, z) =>
+      a + js.replace(/"\.\\\/(?=wp-(?:content|includes)\\\/)/g, `"${jsonUp}`) + z,
     );
 }
 
