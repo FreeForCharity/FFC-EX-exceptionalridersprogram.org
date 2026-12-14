@@ -275,7 +275,13 @@ export function wrapPolicyPages(outDir) {
   // placeholders. Give it the site's own design too. Pages serves 404.html at
   // any depth, so the shell's relative URLs resolve from a <base> on the site root.
   const base = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`;
-  for (const p of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+  // Next also exports its internal /_not-found/ route as a page; it is reachable
+  // by URL and would show the FFC template (with a second cookie banner).
+  for (const p of [
+    join(outDir, '404.html'),
+    join(outDir, '404', 'index.html'),
+    join(outDir, '_not-found', 'index.html'),
+  ]) {
     if (!existsSync(p)) continue;
     const page = readFileSync(p, 'utf8');
     if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
