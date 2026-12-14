@@ -250,6 +250,22 @@ export function wrapPolicyPages(outDir) {
       if (!done.includes(route)) done.push(route);
     }
   }
+  // The template's 404 page has the FFC look and "Awaiting information"
+  // placeholders. Give it the site's own design too. Pages serves 404.html at
+  // any depth, so the shell's relative URLs resolve from a <base> on the site root.
+  const base = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/`;
+  for (const p of [join(outDir, '404.html'), join(outDir, '404', 'index.html')]) {
+    if (!existsSync(p)) continue;
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) continue;
+    const wrapped = wrapPolicyPage(shell, page, null, 0);
+    if (!wrapped) continue;
+    writeFileSync(
+      p,
+      wrapped.replace(/<head(\s[^>]*)?>/i, (m) => `${m}<base href="${base}">`),
+    );
+    if (!done.includes('404')) done.push('404');
+  }
   return done;
 }
 

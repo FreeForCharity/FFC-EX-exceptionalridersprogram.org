@@ -20,6 +20,7 @@ import sys
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "public")
 SKIP_DIRS = {"_next"}
+APP = os.path.join(os.path.dirname(ROOT), "src", "app")
 
 
 def exists(rel):
@@ -28,6 +29,10 @@ def exists(rel):
     if rel == "":
         return True
     p = os.path.join(ROOT, rel)
+    # Routes the Next build adds (the six policy pages) are not in public/.
+    first = rel.split("/", 1)[0]
+    if first and os.path.isfile(os.path.join(APP, first, "page.tsx")):
+        return True
     if os.path.isfile(p):
         return True
     return os.path.isdir(p) and os.path.isfile(os.path.join(p, "index.html"))
