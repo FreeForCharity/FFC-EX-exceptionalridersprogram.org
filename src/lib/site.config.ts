@@ -213,11 +213,20 @@ export const siteConfig: SiteConfig = {
   keywords: ['Exceptional Horseback Riders'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
-  ein: '',
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/ExceptionalRidersProgram/' }],
+  // IRS: Exceptional Riders Program Inc, Petoskey MI, 501(c)(3) (ProPublica/IRS BMF,
+  // checked 2026-12-14); also the ORGID on the site's Network for Good donate link.
+  ein: '38-2963630',
   phone: { display: '', tel: '' },
-  addresses: [],
-  taxStatusLabel: '',
+  // As published in the live site's footer.
+  addresses: [
+    {
+      label: 'Mailing Address',
+      lines: ['Exceptional Riders Program', 'PO Box 292', 'Petoskey, MI 49770'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Petoskey%2C+MI+49770',
+    },
+  ],
+  taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
@@ -227,16 +236,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['phone', 'guidestar', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
