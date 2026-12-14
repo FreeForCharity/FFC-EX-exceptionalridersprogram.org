@@ -194,17 +194,18 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Exceptional Horseback Riders',
+  // Legal name (IRS, EIN 38-2963630) and the name in the logo and page text.
+  name: 'Exceptional Riders Program',
   tagline: 'Exceptional Horseback Riders',
   mission:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  donationUrl: '',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
+  // The live site's Donate Now buttons go to this Network for Good page (ORGID = the EIN).
+  donationUrl: 'https://www.networkforgood.org/donation/ExpressDonation.aspx?ORGID2=382963630',
   volunteerUrl: '',
   description:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
   shortDescription:
-    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horse ...',
+    'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
   // GitHub Pages preview origin until cutover (no public/CNAME yet); the
   // cutover sets this back to https://exceptionalridersprogram.org with the CNAME.
   url: 'https://freeforcharity.github.io',
@@ -236,7 +237,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: ['phone', 'guidestar', 'team', 'donationUrl', 'volunteerUrl'],
+  pending: ['phone', 'guidestar', 'team', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
