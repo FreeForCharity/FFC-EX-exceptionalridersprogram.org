@@ -93,9 +93,10 @@ export default function PrivacyPolicy() {
           </p>
           <h3 className={h3}>3.3. Other Companies</h3>
           <p className={p}>
-            The Donate Now button on our Home page opens a donation page run by Network for Good.
-            What you enter there goes to that company and its payment partners, never to this
-            website, and its privacy policy applies.
+            The Donate button and QR code on our Donate Now page open a payment page run by Clover,
+            and the Donate Now button on our Home page opens a donation page run by Network for
+            Good. What you enter there goes to those companies and their payment partners, never to
+            this website, and their privacy policies apply.
           </p>
           <p className={p}>
             The add to calendar links on our event pages open Google, Yahoo or Outlook only when you
