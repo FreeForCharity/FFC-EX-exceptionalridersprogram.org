@@ -21,7 +21,7 @@
 Contact: mailto:exceptionalridersprogram@gmail.com
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://freeforcharity.github.io/FFC-EX-exceptionalridersprogram.org/.well-known/security.txt
-Canonical: https://freeforcharity.github.io/FFC-EX-exceptionalridersprogram.org/security.txt
-Policy: https://freeforcharity.github.io/FFC-EX-exceptionalridersprogram.org/vulnerability-disclosure-policy
-Acknowledgments: https://freeforcharity.github.io/FFC-EX-exceptionalridersprogram.org/security-acknowledgements
+Canonical: https://exceptionalridersprogram.org/.well-known/security.txt
+Canonical: https://exceptionalridersprogram.org/security.txt
+Policy: https://exceptionalridersprogram.org/vulnerability-disclosure-policy
+Acknowledgments: https://exceptionalridersprogram.org/security-acknowledgements
