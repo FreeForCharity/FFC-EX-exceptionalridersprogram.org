@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Update this date when the policy changes
-const LAST_UPDATED = 'August 30, 2026'
+const LAST_UPDATED = 'December 24, 2026'
 
 export default function CookiePolicy() {
   return (
@@ -173,11 +173,50 @@ export default function CookiePolicy() {
             </p>
           </div>
 
+          {/* Clover */}
+          <div className="bg-gray-50 p-4 rounded-lg mb-4">
+            <h4 className="font-semibold mb-2 text-[#333]">Clover</h4>
+            <p className="text-sm mb-2 text-[#666]">
+              The Donate button and QR code on our Donate Now page open a payment page hosted by
+              Clover. Nothing from Clover loads on this website; any cookies it uses are set on its
+              own site after you follow the link.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b">
+                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
+                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
+                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="py-2 pr-4 font-mono text-[#666]">Clover</td>
+                    <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
+                    <td className="py-2 text-[#666]">Only when you follow a Donate link</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs mt-2 text-gray-600">
+              Privacy Policy:{' '}
+              <a
+                href="https://www.clover.com/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline"
+              >
+                https://www.clover.com/privacy-policy
+              </a>
+            </p>
+          </div>
+
           {/* Network for Good */}
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
             <h4 className="font-semibold mb-2 text-[#333]">Network for Good (Bonterra)</h4>
             <p className="text-sm mb-2 text-[#666]">
-              Our Donate buttons link to a donation page hosted by Network for Good. Nothing from
+              Other Donate links open a donation page hosted by Network for Good. Nothing from
               Network for Good loads on this website; any cookies it uses are set on its own site
               after you follow the link.
             </p>
