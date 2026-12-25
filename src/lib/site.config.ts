@@ -206,9 +206,7 @@ export const siteConfig: SiteConfig = {
     'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
   shortDescription:
     'Our purpose is to enhance the lives of individuals who have special needs through equine assisted activities and therapies while teaching the sport of horsemanship.',
-  // GitHub Pages preview origin until cutover (no public/CNAME yet); the
-  // cutover sets this back to https://exceptionalridersprogram.org with the CNAME.
-  url: 'https://freeforcharity.github.io',
+  url: 'https://exceptionalridersprogram.org',
   twitterHandle: '',
   contactEmail: 'exceptionalridersprogram@gmail.com',
   keywords: ['Exceptional Horseback Riders'],
