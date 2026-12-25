@@ -85,8 +85,8 @@ export default function CookiePolicy() {
             the website itself.
           </p>
           <p className={p}>
-            Network for Good, Facebook and the calendar services we link to may set their own
-            cookies on their own sites after you follow a link. Their own policies apply there.
+            Clover, Network for Good, Facebook and the calendar services we link to may set their
+            own cookies on their own sites after you follow a link. Their own policies apply there.
           </p>
           <h3 className={h3}>3.3 Analytics and Marketing Cookies</h3>
           <p className={p}>
