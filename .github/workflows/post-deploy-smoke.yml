@@ -621,12 +621,14 @@ jobs:
             // ----- Compliance probes (DOM inspection) -----
             // 1) Footer present: any <footer> or [role="contentinfo"] with non-trivial text.
             const footer = await page.evaluate(() => {
-              const el = document.querySelector('footer, [role="contentinfo"]');
-              if (!el) return null;
+              // The copied WordPress footer comes first; the policy links are in
+              // the FFC footer after it, so read them all.
+              const els = Array.from(document.querySelectorAll('footer, [role="contentinfo"]'));
+              if (!els.length) return null;
               return {
-                tag: el.tagName.toLowerCase(),
-                text: (el.innerText || '').slice(0, 4000),
-                hrefs: Array.from(el.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || ''),
+                tag: els[0].tagName.toLowerCase(),
+                text: els.map(el => el.innerText || '').join(' ').slice(0, 4000),
+                hrefs: els.flatMap(el => Array.from(el.querySelectorAll('a[href]'))).map(a => a.href),
               };
             }).catch(() => null);
 
@@ -666,6 +668,7 @@ jobs:
               { name: 'givebutter', hosts: ['givebutter.com'] },
               { name: 'donorbox', hosts: ['donorbox.org'] },
               { name: 'venmo', hosts: ['venmo.com'] },
+              { name: 'networkforgood', hosts: ['networkforgood.org'] },
             ];
             const donationSurfaces = await page.evaluate((providers) => {
               const out = [];
